@@ -1,0 +1,34 @@
+on first join:
+    broadcast ""
+    broadcast "&6&l[!] &b&n%player%&r &fhas joined for the &e&lFIRST TIME&f!"
+    broadcast "&7Use &a/welcome &7to get a reward!"
+    broadcast ""
+    
+    set {new_player_to_welcome} to player
+    set {can_get_reward::*} to all players
+    remove player from {can_get_reward::*}
+    
+    wait 2 seconds
+    loop all players:
+        if loop-player is not player:
+            make loop-player say "welcome %player%"
+
+command /welcome:
+    trigger:
+        if {new_player_to_welcome} is set:
+            if {can_get_reward::*} contains player:
+                add 100 to player's balance
+                send "&a&l[!] &fYou welcomed &e%{new_player_to_welcome}% &fand got &6$100&f!"
+                remove player from {can_get_reward::*}
+                if size of {can_get_reward::*} is 0:
+                    delete {new_player_to_welcome}
+            else:
+                send "&c&l[!] &fAapne pehle hi reward le liya hai ya koi naya player nahi hai!"
+        else:
+            send "&c&l[!] &fAbhi kisi ne join nahi kiya hai!"
+
+on quit:
+    if player is {new_player_to_welcome}:
+        delete {new_player_to_welcome}
+        delete {can_get_reward::*}
+        
